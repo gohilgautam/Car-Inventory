@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Car, Info, DollarSign, Calendar, Upload, AlertCircle, Sparkles, Check, X, Loader2, Shield, Award, Zap } from 'lucide-react';
+import { ArrowLeft, Car, Info, DollarSign, Calendar, Upload, AlertCircle, Sparkles, Check, X, Loader2, Shield, Award, Zap, Plus, Target, Layers, FileImage, Rocket, Lock, Globe, Crown, BarChart } from 'lucide-react';
 import toast from 'react-hot-toast';
 import * as api from '../services/api';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -20,14 +20,15 @@ export default function AddCar() {
     const [errors, setErrors] = useState<Record<string, string>>({});
     const [isDragging, setIsDragging] = useState(false);
     const [submitSuccess, setSubmitSuccess] = useState(false);
+    const [activeStep, setActiveStep] = useState(1);
 
     const containerVariants = {
         hidden: { opacity: 0 },
         visible: {
             opacity: 1,
             transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2,
+                staggerChildren: 0.05,
+                delayChildren: 0.1,
             },
         },
     };
@@ -37,17 +38,7 @@ export default function AddCar() {
         visible: {
             y: 0,
             opacity: 1,
-            transition: { type: "spring", stiffness: 100, damping: 15 },
-        },
-    };
-
-    const cardVariants = {
-        hidden: { scale: 0.9, opacity: 0, y: 50 },
-        visible: {
-            scale: 1,
-            opacity: 1,
-            y: 0,
-            transition: { type: "spring", damping: 20, stiffness: 100 },
+            transition: { type: "spring", stiffness: 120, damping: 12 },
         },
     };
 
@@ -162,30 +153,28 @@ export default function AddCar() {
 
             await api.createCar(payload);
             
-            // Success animation
             setSubmitSuccess(true);
             toast.success(
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-green-900/30 to-black/30 rounded-xl border border-green-800/50 backdrop-blur-sm">
                     <motion.div
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
-                        className="w-5 h-5 bg-green-500 rounded-full flex items-center justify-center"
+                        className="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center"
                     >
-                        <Check className="w-3 h-3 text-white" />
+                        <Check className="w-4 h-4 text-white" />
                     </motion.div>
-                    Car added successfully!
+                    <span className="text-white font-medium">Vehicle added successfully!</span>
                 </div>
             );
             
-            // Navigate after success animation
             setTimeout(() => {
                 navigate('/view-cars');
             }, 1500);
         } catch (error: any) {
             toast.error(
-                <div className="flex items-center gap-2">
-                    <X className="w-5 h-5 text-red-500" />
-                    {error.message || 'Failed to add car'}
+                <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-red-900/30 to-black/30 rounded-xl border border-red-800/50 backdrop-blur-sm">
+                    <X className="w-5 h-5 text-red-400" />
+                    <span>{error.message || 'Failed to add vehicle'}</span>
                 </div>
             );
         } finally {
@@ -193,514 +182,610 @@ export default function AddCar() {
         }
     };
 
+    const steps = [
+        { number: 1, label: 'Basic Info', icon: <Info className="w-5 h-5" /> },
+        { number: 2, label: 'Specifications', icon: <Layers className="w-5 h-5" /> },
+        { number: 3, label: 'Media', icon: <FileImage className="w-5 h-5" /> },
+        { number: 4, label: 'Review', icon: <Target className="w-5 h-5" /> },
+    ];
+
     return (
-        <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-red-950 py-8 px-4 relative overflow-hidden"
-        >
-            {/* Animated Background Elements */}
-            <div className="pointer-events-none absolute inset-0 overflow-hidden">
-                {/* Animated grid pattern */}
+        <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-red-950 relative overflow-hidden">
+            {/* Animated Background */}
+            <div className="fixed inset-0 pointer-events-none">
                 <div className="absolute inset-0 opacity-[0.03]"
                      style={{
-                         backgroundImage: `linear-gradient(to right, #ef4444 1px, transparent 1px),
-                                           linear-gradient(to bottom, #ef4444 1px, transparent 1px)`,
+                         backgroundImage: `radial-gradient(circle at 2px 2px, #ef4444 1px, transparent 1px)`,
                          backgroundSize: '50px 50px',
                      }}
                 />
-                
-                {/* Floating particles */}
-                {[...Array(20)].map((_, i) => (
-                    <motion.div
-                        key={i}
-                        className="absolute w-1 h-1 bg-red-500 rounded-full"
-                        initial={{
-                            x: Math.random() * 100 + 'vw',
-                            y: Math.random() * 100 + 'vh',
-                        }}
-                        animate={{
-                            y: [null, '-20px', '0px'],
-                            opacity: [0.3, 0.7, 0.3],
-                        }}
-                        transition={{
-                            duration: 3 + Math.random() * 2,
-                            repeat: Infinity,
-                            delay: Math.random() * 2,
-                        }}
-                    />
-                ))}
-
-                {/* Gradient orbs */}
                 <motion.div
-                    className="absolute -left-32 top-32 w-96 h-96 bg-red-600/10 rounded-full blur-3xl"
                     animate={{
-                        scale: [1, 1.1, 1],
+                        scale: [1, 1.2, 1],
                         opacity: [0.3, 0.5, 0.3],
                     }}
-                    transition={{ duration: 4, repeat: Infinity }}
+                    transition={{ duration: 6, repeat: Infinity }}
+                    className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-600 via-red-500 to-transparent"
                 />
                 <motion.div
-                    className="absolute -right-32 bottom-32 w-96 h-96 bg-black/20 rounded-full blur-3xl"
                     animate={{
-                        scale: [1.1, 1, 1.1],
-                        opacity: [0.4, 0.2, 0.4],
+                        y: [0, -20, 0],
+                        opacity: [0.2, 0.4, 0.2],
                     }}
-                    transition={{ duration: 5, repeat: Infinity }}
+                    transition={{ duration: 8, repeat: Infinity }}
+                    className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-red-600/10 to-transparent rounded-full blur-3xl"
                 />
             </div>
 
-            <div className="relative z-10 max-w-4xl mx-auto">
-                {/* Header */}
-                <motion.div
-                    variants={containerVariants}
-                    initial="hidden"
-                    animate="visible"
-                    className="mb-10"
-                >
-                    <motion.button
-                        variants={itemVariants}
-                        onClick={() => navigate(-1)}
-                        className="group flex items-center text-gray-400 hover:text-white transition mb-6"
-                        whileHover={{ x: -5 }}
-                        whileTap={{ scale: 0.95 }}
-                    >
-                        <ArrowLeft className="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform" />
-                        Back to Dashboard
-                    </motion.button>
-                    
-                    <motion.div variants={itemVariants} className="flex items-center gap-4 mb-2">
-                        <motion.div
-                            initial={{ rotate: -180, scale: 0 }}
-                            animate={{ rotate: 0, scale: 1 }}
-                            transition={{ type: "spring", delay: 0.3 }}
-                            className="p-3 bg-gradient-to-br from-red-600 to-black rounded-xl shadow-xl"
-                        >
-                            <Car className="w-7 h-7 text-white" />
-                        </motion.div>
-                        <div>
-                            <h1 className="text-4xl font-bold bg-gradient-to-r from-white via-red-100 to-red-200 bg-clip-text text-transparent">
-                                Add New Vehicle
-                            </h1>
-                            <p className="text-gray-400 mt-2">Enter vehicle details to add to premium inventory</p>
+            <div className="relative z-10">
+                {/* Navigation Header */}
+                <div className="sticky top-0 z-50 backdrop-blur-xl bg-black/40 border-b border-gray-800/50">
+                    <div className="max-w-7xl mx-auto px-6 py-4">
+                        <div className="flex items-center justify-between">
+                            <motion.button
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                onClick={() => navigate(-1)}
+                                whileHover={{ x: -5 }}
+                                whileTap={{ scale: 0.95 }}
+                                className="group flex items-center gap-3 px-5 py-2.5 rounded-xl bg-gradient-to-r from-gray-900/50 to-black/30 border border-gray-800 hover:border-gray-700 transition-all"
+                            >
+                                <ArrowLeft className="w-5 h-5 text-gray-400 group-hover:text-white transition-colors" />
+                                <span className="text-gray-300 group-hover:text-white font-medium">Return to Dashboard</span>
+                            </motion.button>
+                            
+                            <motion.div
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                className="flex items-center gap-2"
+                            >
+                                <div className="p-2 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-xl">
+                                    <Crown className="w-5 h-5 text-red-400" />
+                                </div>
+                                <span className="text-sm text-gray-400">Premium Vehicle Entry</span>
+                            </motion.div>
                         </div>
-                        <motion.div
-                            animate={{ rotate: [0, 10, -10, 0] }}
-                            transition={{ duration: 2, repeat: Infinity }}
-                            className="ml-auto"
-                        >
-                            <Sparkles className="w-6 h-6 text-red-500" />
+                    </div>
+                </div>
+
+                <div className="max-w-6xl mx-auto px-6 py-8">
+                    {/* Main Header */}
+                    <motion.div
+                        variants={containerVariants}
+                        initial="hidden"
+                        animate="visible"
+                        className="mb-12"
+                    >
+                        <div className="flex items-start justify-between mb-10">
+                            <div>
+                                <motion.div
+                                    variants={itemVariants}
+                                    className="flex items-center gap-4 mb-6"
+                                >
+                                    <div className="relative">
+                                        <div className="absolute inset-0 bg-gradient-to-r from-red-600 to-red-800 rounded-2xl blur-lg opacity-50" />
+                                        <div className="relative p-4 bg-gradient-to-br from-red-600 to-red-800 rounded-2xl shadow-2xl">
+                                            <Plus className="w-8 h-8 text-white" />
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <h1 className="text-5xl font-black bg-gradient-to-r from-white via-red-100 to-red-200 bg-clip-text text-transparent leading-tight">
+                                            Add New Vehicle
+                                        </h1>
+                                        <p className="text-gray-400 mt-3 text-lg">Add premium vehicles to your inventory collection</p>
+                                    </div>
+                                </motion.div>
+
+                                <motion.div variants={itemVariants} className="inline-flex items-center gap-3 px-5 py-2.5 bg-gradient-to-r from-gray-900/50 to-black/50 rounded-xl border border-gray-800">
+                                    <Rocket className="w-5 h-5 text-red-400" />
+                                    <span className="text-gray-300">Quick Entry Form • All fields required</span>
+                                </motion.div>
+                            </div>
+                            
+                            <motion.div
+                                variants={itemVariants}
+                                className="text-right"
+                            >
+                                <div className="mb-2">
+                                    <div className="text-3xl font-bold text-white">Step {activeStep}</div>
+                                    <div className="text-gray-400 text-sm">of {steps.length}</div>
+                                </div>
+                                <div className="w-32 h-1 bg-gradient-to-r from-gray-800 to-gray-900 rounded-full overflow-hidden">
+                                    <motion.div
+                                        className="h-full bg-gradient-to-r from-red-600 to-red-800"
+                                        initial={{ width: "0%" }}
+                                        animate={{ width: `${(activeStep / steps.length) * 100}%` }}
+                                        transition={{ duration: 0.5 }}
+                                    />
+                                </div>
+                            </motion.div>
+                        </div>
+
+                        {/* Progress Steps */}
+                        <motion.div variants={itemVariants} className="relative">
+                            <div className="absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 -translate-y-1/2" />
+                            <div className="flex justify-between relative z-10">
+                                {steps.map((step) => (
+                                    <motion.button
+                                        key={step.number}
+                                        onClick={() => setActiveStep(step.number)}
+                                        className={`flex flex-col items-center gap-3 ${
+                                            step.number === activeStep ? 'text-white' : 'text-gray-500'
+                                        }`}
+                                        whileHover={{ scale: 1.05 }}
+                                        whileTap={{ scale: 0.95 }}
+                                    >
+                                        <div className={`w-16 h-16 rounded-2xl flex items-center justify-center border-2 transition-all ${
+                                            step.number === activeStep 
+                                                ? 'bg-gradient-to-br from-red-600 to-red-800 border-red-500 shadow-lg shadow-red-900/30' 
+                                                : 'bg-gradient-to-br from-gray-900 to-black border-gray-800'
+                                        }`}>
+                                            {step.icon}
+                                        </div>
+                                        <div className="text-center">
+                                            <div className="text-sm font-medium">{step.label}</div>
+                                            <div className={`text-xs mt-1 ${
+                                                step.number === activeStep ? 'text-red-300' : 'text-gray-600'
+                                            }`}>
+                                                Step {step.number}
+                                            </div>
+                                        </div>
+                                    </motion.button>
+                                ))}
+                            </div>
                         </motion.div>
                     </motion.div>
-                </motion.div>
 
-                {/* Form Card */}
-                <motion.form
-                    variants={cardVariants}
-                    initial="hidden"
-                    animate="visible"
-                    onSubmit={handleSubmit}
-                    className="bg-gradient-to-br from-gray-900/90 to-black/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-gray-800 overflow-hidden"
-                >
-                    {/* Form Header */}
-                    <div className="border-b border-gray-800 p-6 bg-gradient-to-r from-gray-900 to-black">
-                        <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-3">
-                                <div className="p-2 bg-gradient-to-br from-red-600 to-red-800 rounded-lg">
-                                    <Shield className="w-5 h-5 text-white" />
-                                </div>
-                                <div>
-                                    <h2 className="text-xl font-bold text-white">Premium Vehicle Entry</h2>
-                                    <p className="text-gray-400 text-sm">All fields are required for inventory management</p>
-                                </div>
-                            </div>
-                            <div className="flex items-center gap-2 px-3 py-1 bg-gradient-to-r from-red-900/50 to-black/50 rounded-lg border border-gray-800">
-                                <Award className="w-4 h-4 text-red-400" />
-                                <span className="text-sm text-gray-300">Premium Listing</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div className="p-8 space-y-10">
-                        {/* Basic Information */}
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                        {/* Left Sidebar - Quick Stats */}
                         <motion.div
-                            variants={containerVariants}
-                            initial="hidden"
-                            animate="visible"
+                            initial={{ opacity: 0, x: -20 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.3 }}
+                            className="lg:col-span-1 space-y-6"
                         >
-                            <div className="flex items-center gap-2 mb-6">
-                                <div className="w-8 h-8 bg-gradient-to-r from-red-600 to-red-800 rounded-lg flex items-center justify-center">
-                                    <span className="text-white text-sm font-bold">1</span>
+                            {/* Quick Tips Card */}
+                            <div className="bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl rounded-2xl border border-gray-800 p-6">
+                                <div className="flex items-center gap-3 mb-6">
+                                    <div className="p-2.5 bg-gradient-to-r from-red-900/20 to-black/20 rounded-xl">
+                                        <Sparkles className="w-5 h-5 text-red-400" />
+                                    </div>
+                                    <h3 className="text-lg font-bold text-white">Quick Tips</h3>
                                 </div>
-                                <h3 className="text-lg font-bold text-white">Basic Information</h3>
-                                <div className="h-px flex-1 bg-gradient-to-r from-red-600/50 to-transparent ml-4"></div>
-                            </div>
-                            
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {[
-                                    {
-                                        label: "Car Name",
-                                        name: "name",
-                                        icon: <Car className="w-5 h-5" />,
-                                        placeholder: "e.g. Tesla Model 3 Performance",
-                                        error: errors.name,
-                                    },
-                                    {
-                                        label: "Brand",
-                                        name: "brand",
-                                        icon: <Info className="w-5 h-5" />,
-                                        placeholder: "e.g. Tesla, BMW, Mercedes",
-                                        error: errors.brand,
-                                    },
-                                ].map((field) => (
-                                    <motion.div key={field.name} variants={itemVariants}>
-                                        <label className="block text-sm font-medium text-gray-300 mb-2">
-                                            {field.label}
-                                        </label>
-                                        <div className="relative">
-                                            <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
-                                                {field.icon}
-                                            </div>
-                                            <input
-                                                type="text"
-                                                name={field.name}
-                                                value={formData[field.name as keyof typeof formData] as string}
-                                                onChange={handleChange}
-                                                className={`w-full pl-12 pr-4 py-3 rounded-xl bg-gray-900/50 border ${
-                                                    field.error 
-                                                        ? 'border-red-500/50 focus:border-red-500 focus:ring-2 focus:ring-red-500/20' 
-                                                        : 'border-gray-700 focus:border-red-600 focus:ring-2 focus:ring-red-600/20'
-                                                } text-white placeholder-gray-500 outline-none transition-all`}
-                                                placeholder={field.placeholder}
-                                            />
-                                        </div>
-                                        <AnimatePresence>
-                                            {field.error && (
-                                                <motion.p
-                                                    initial={{ opacity: 0, y: -10 }}
-                                                    animate={{ opacity: 1, y: 0 }}
-                                                    exit={{ opacity: 0, y: -10 }}
-                                                    className="text-red-400 text-xs mt-2 flex items-center gap-1"
-                                                >
-                                                    <AlertCircle className="w-3 h-3" /> {field.error}
-                                                </motion.p>
-                                            )}
-                                        </AnimatePresence>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </motion.div>
-
-                        {/* Vehicle Details */}
-                        <motion.div
-                            variants={containerVariants}
-                            initial="hidden"
-                            animate="visible"
-                        >
-                            <div className="flex items-center gap-2 mb-6">
-                                <div className="w-8 h-8 bg-gradient-to-r from-red-600 to-red-800 rounded-lg flex items-center justify-center">
-                                    <span className="text-white text-sm font-bold">2</span>
-                                </div>
-                                <h3 className="text-lg font-bold text-white">Vehicle Specifications</h3>
-                                <div className="h-px flex-1 bg-gradient-to-r from-red-600/50 to-transparent ml-4"></div>
-                            </div>
-                            
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                {[
-                                    {
-                                        label: "Price (₹)",
-                                        name: "price",
-                                        icon: <DollarSign className="w-5 h-5" />,
-                                        placeholder: "0.00",
-                                        type: "number",
-                                        error: errors.price,
-                                    },
-                                    {
-                                        label: "Year",
-                                        name: "year",
-                                        icon: <Calendar className="w-5 h-5" />,
-                                        placeholder: "YYYY",
-                                        type: "number",
-                                        error: errors.year,
-                                    },
-                                    {
-                                        label: "Category",
-                                        name: "category",
-                                        error: errors.category,
-                                    },
-                                ].map((field) => (
-                                    <motion.div key={field.name} variants={itemVariants}>
-                                        <label className="block text-sm font-medium text-gray-300 mb-2">
-                                            {field.label}
-                                        </label>
-                                        {field.name === 'category' ? (
-                                            <div className="relative">
-                                                <select
-                                                    name={field.name}
-                                                    value={formData[field.name as keyof typeof formData] as string}
-                                                    onChange={handleChange}
-                                                    className={`w-full px-4 py-3 rounded-xl bg-gray-900/50 border ${
-                                                        field.error 
-                                                            ? 'border-red-500/50 focus:border-red-500 focus:ring-2 focus:ring-red-500/20' 
-                                                            : 'border-gray-700 focus:border-red-600 focus:ring-2 focus:ring-red-600/20'
-                                                    } text-white outline-none transition-all appearance-none`}
-                                                >
-                                                    <option value="" className="bg-gray-900">Select Type</option>
-                                                    {['Sedan', 'SUV', 'Hatchback', 'Coupe', 'Convertible', 'Electric', 'Luxury', 'Sports', 'Truck'].map(cat => (
-                                                        <option key={cat} value={cat} className="bg-gray-900">{cat}</option>
-                                                    ))}
-                                                </select>
-                                                <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400">
-                                                    ▼
-                                                </div>
-                                            </div>
-                                        ) : (
-                                            <div className="relative">
-                                                <div className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400">
-                                                    {field.icon}
-                                                </div>
-                                                <input
-                                                    type={field.type}
-                                                    name={field.name}
-                                                    value={formData[field.name as keyof typeof formData] as string}
-                                                    onChange={handleChange}
-                                                    className={`w-full pl-12 pr-4 py-3 rounded-xl bg-gray-900/50 border ${
-                                                        field.error 
-                                                            ? 'border-red-500/50 focus:border-red-500 focus:ring-2 focus:ring-red-500/20' 
-                                                            : 'border-gray-700 focus:border-red-600 focus:ring-2 focus:ring-red-600/20'
-                                                    } text-white placeholder-gray-500 outline-none transition-all`}
-                                                    placeholder={field.placeholder}
-                                                />
-                                            </div>
-                                        )}
-                                        <AnimatePresence>
-                                            {field.error && (
-                                                <motion.p
-                                                    initial={{ opacity: 0, y: -10 }}
-                                                    animate={{ opacity: 1, y: 0 }}
-                                                    exit={{ opacity: 0, y: -10 }}
-                                                    className="text-red-400 text-xs mt-2 flex items-center gap-1"
-                                                >
-                                                    <AlertCircle className="w-3 h-3" /> {field.error}
-                                                </motion.p>
-                                            )}
-                                        </AnimatePresence>
-                                    </motion.div>
-                                ))}
-                            </div>
-                        </motion.div>
-
-                        {/* Image Upload */}
-                        <motion.div
-                            variants={containerVariants}
-                            initial="hidden"
-                            animate="visible"
-                        >
-                            <div className="flex items-center gap-2 mb-6">
-                                <div className="w-8 h-8 bg-gradient-to-r from-red-600 to-red-800 rounded-lg flex items-center justify-center">
-                                    <span className="text-white text-sm font-bold">3</span>
-                                </div>
-                                <h3 className="text-lg font-bold text-white">Vehicle Image</h3>
-                                <div className="h-px flex-1 bg-gradient-to-r from-red-600/50 to-transparent ml-4"></div>
-                            </div>
-                            
-                            <div className="flex items-center justify-center w-full">
-                                <AnimatePresence mode="wait">
-                                    {preview ? (
+                                
+                                <div className="space-y-4">
+                                    {[
+                                        { icon: <Target className="w-4 h-4" />, text: 'Use high-quality images for better presentation' },
+                                        { icon: <BarChart className="w-4 h-4" />, text: 'Accurate pricing improves conversion rates' },
+                                        { icon: <Shield className="w-4 h-4" />, text: 'All data is encrypted and secured' },
+                                        { icon: <Globe className="w-4 h-4" />, text: 'Vehicles appear instantly across platforms' },
+                                    ].map((tip, i) => (
                                         <motion.div
-                                            key="preview"
-                                            initial={{ scale: 0.8, opacity: 0 }}
-                                            animate={{ scale: 1, opacity: 1 }}
-                                            exit={{ scale: 0.8, opacity: 0 }}
-                                            className="relative w-full h-80 rounded-2xl overflow-hidden group"
+                                            key={i}
+                                            initial={{ opacity: 0, x: -10 }}
+                                            animate={{ opacity: 1, x: 0 }}
+                                            transition={{ delay: 0.1 * i }}
+                                            className="flex items-start gap-3"
                                         >
-                                            <motion.img
-                                                initial={{ scale: 1.1 }}
-                                                animate={{ scale: 1 }}
+                                            <div className="p-2 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-lg mt-0.5">
+                                                {tip.icon}
+                                            </div>
+                                            <p className="text-gray-400 text-sm leading-relaxed">{tip.text}</p>
+                                        </motion.div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* Preview Card */}
+                            <div className="bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl rounded-2xl border border-gray-800 overflow-hidden">
+                                <div className="p-6 border-b border-gray-800">
+                                    <div className="flex items-center justify-between">
+                                        <h3 className="text-lg font-bold text-white">Live Preview</h3>
+                                        <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
+                                    </div>
+                                </div>
+                                
+                                <div className="p-6">
+                                    <div className="mb-6 p-4 bg-gradient-to-r from-gray-900/50 to-black/50 rounded-xl border border-gray-800">
+                                        <div className="text-sm text-gray-400 mb-1">Vehicle Status</div>
+                                        <div className="flex items-center justify-between">
+                                            <span className="text-white font-medium">Ready to Publish</span>
+                                            <Zap className="w-4 h-4 text-green-400" />
+                                        </div>
+                                    </div>
+                                    
+                                    {preview ? (
+                                        <div className="relative rounded-xl overflow-hidden group">
+                                            <img
                                                 src={preview}
                                                 alt="Preview"
-                                                className="w-full h-full object-cover"
+                                                className="w-full h-48 object-cover"
                                             />
-                                            <motion.div
-                                                initial={{ opacity: 0 }}
-                                                whileHover={{ opacity: 1 }}
-                                                className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end justify-center p-6"
-                                            >
+                                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                                        </div>
+                                    ) : (
+                                        <div className="w-full h-48 rounded-xl border-2 border-dashed border-gray-700 flex items-center justify-center flex-col">
+                                            <FileImage className="w-12 h-12 text-gray-600 mb-3" />
+                                            <p className="text-gray-500 text-sm">Image preview will appear here</p>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </motion.div>
+
+                        {/* Main Form Area */}
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            className="lg:col-span-2"
+                        >
+                            <div className="bg-gradient-to-br from-gray-900/80 to-black/80 backdrop-blur-xl rounded-2xl border border-gray-800 shadow-2xl overflow-hidden">
+                                {/* Form Header */}
+                                <div className="p-8 border-b border-gray-800 bg-gradient-to-r from-gray-900 to-black">
+                                    <div className="flex items-center justify-between">
+                                        <div>
+                                            <h2 className="text-2xl font-bold text-white mb-2">Vehicle Details Entry</h2>
+                                            <p className="text-gray-400">Complete all required fields to add new vehicle</p>
+                                        </div>
+                                        <div className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-red-900/30 to-black/30 rounded-xl border border-red-800/30">
+                                            <Award className="w-5 h-5 text-red-400" />
+                                            <span className="text-gray-300 text-sm">Premium Listing</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="p-8">
+                                    <AnimatePresence mode="wait">
+                                        <motion.div
+                                            key={activeStep}
+                                            initial={{ opacity: 0, x: 20 }}
+                                            animate={{ opacity: 1, x: 0 }}
+                                            exit={{ opacity: 0, x: -20 }}
+                                            className="space-y-8"
+                                        >
+                                            {/* Step 1: Basic Info */}
+                                            {activeStep === 1 && (
+                                                <div className="space-y-8">
+                                                    {[
+                                                        {
+                                                            label: "Vehicle Model Name",
+                                                            name: "name",
+                                                            icon: <Car className="w-5 h-5" />,
+                                                            placeholder: "Enter the vehicle model (e.g., Tesla Model S Plaid)",
+                                                            type: "text",
+                                                            error: errors.name,
+                                                        },
+                                                        {
+                                                            label: "Manufacturer Brand",
+                                                            name: "brand",
+                                                            icon: <Info className="w-5 h-5" />,
+                                                            placeholder: "Enter brand name (e.g., Tesla, BMW, Mercedes-Benz)",
+                                                            type: "text",
+                                                            error: errors.brand,
+                                                        },
+                                                    ].map((field) => (
+                                                        <div key={field.name}>
+                                                            <label className="block text-sm font-medium text-gray-300 mb-3">
+                                                                {field.label}
+                                                                <span className="text-red-500 ml-1">*</span>
+                                                            </label>
+                                                            <div className="relative">
+                                                                <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                                                                    {field.icon}
+                                                                </div>
+                                                                <input
+                                                                    type={field.type}
+                                                                    name={field.name}
+                                                                    value={formData[field.name as keyof typeof formData] as string}
+                                                                    onChange={handleChange}
+                                                                    className={`w-full pl-12 pr-4 py-4 rounded-xl bg-gradient-to-r from-gray-900/50 to-black/50 border ${
+                                                                        field.error 
+                                                                            ? 'border-red-500/50 focus:border-red-500 focus:ring-2 focus:ring-red-500/20' 
+                                                                            : 'border-gray-700 focus:border-red-600 focus:ring-2 focus:ring-red-600/20'
+                                                                    } text-white placeholder-gray-500 outline-none transition-all backdrop-blur-sm`}
+                                                                    placeholder={field.placeholder}
+                                                                />
+                                                            </div>
+                                                            {field.error && (
+                                                                <motion.p
+                                                                    initial={{ opacity: 0, y: -5 }}
+                                                                    animate={{ opacity: 1, y: 0 }}
+                                                                    className="text-red-400 text-sm mt-2 flex items-center gap-2"
+                                                                >
+                                                                    <AlertCircle className="w-4 h-4" /> {field.error}
+                                                                </motion.p>
+                                                            )}
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+
+                                            {/* Step 2: Specifications */}
+                                            {activeStep === 2 && (
+                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                                    {[
+                                                        {
+                                                            label: "Price (₹)",
+                                                            name: "price",
+                                                            icon: <DollarSign className="w-5 h-5" />,
+                                                            placeholder: "0.00",
+                                                            type: "number",
+                                                            error: errors.price,
+                                                        },
+                                                        {
+                                                            label: "Manufacturing Year",
+                                                            name: "year",
+                                                            icon: <Calendar className="w-5 h-5" />,
+                                                            placeholder: "YYYY",
+                                                            type: "number",
+                                                            error: errors.year,
+                                                        },
+                                                        {
+                                                            label: "Vehicle Category",
+                                                            name: "category",
+                                                            error: errors.category,
+                                                        },
+                                                    ].map((field) => (
+                                                        <div key={field.name}>
+                                                            <label className="block text-sm font-medium text-gray-300 mb-3">
+                                                                {field.label}
+                                                                <span className="text-red-500 ml-1">*</span>
+                                                            </label>
+                                                            {field.name === 'category' ? (
+                                                                <select
+                                                                    name={field.name}
+                                                                    value={formData[field.name as keyof typeof formData] as string}
+                                                                    onChange={handleChange}
+                                                                    className="w-full px-4 py-4 rounded-xl bg-gradient-to-r from-gray-900/50 to-black/50 border border-gray-700 focus:border-red-600 focus:ring-2 focus:ring-red-600/20 text-white outline-none transition-all backdrop-blur-sm"
+                                                                >
+                                                                    <option value="" className="bg-gray-900">Select vehicle category</option>
+                                                                    {['Sedan', 'SUV', 'Hatchback', 'Coupe', 'Convertible', 'Electric', 'Luxury', 'Sports', 'Truck'].map(cat => (
+                                                                        <option key={cat} value={cat} className="bg-gray-900">{cat}</option>
+                                                                    ))}
+                                                                </select>
+                                                            ) : (
+                                                                <div className="relative">
+                                                                    <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+                                                                        {field.icon}
+                                                                    </div>
+                                                                    <input
+                                                                        type={field.type}
+                                                                        name={field.name}
+                                                                        value={formData[field.name as keyof typeof formData] as string}
+                                                                        onChange={handleChange}
+                                                                        className={`w-full pl-12 pr-4 py-4 rounded-xl bg-gradient-to-r from-gray-900/50 to-black/50 border ${
+                                                                            field.error 
+                                                                                ? 'border-red-500/50 focus:border-red-500 focus:ring-2 focus:ring-red-500/20' 
+                                                                                : 'border-gray-700 focus:border-red-600 focus:ring-2 focus:ring-red-600/20'
+                                                                        } text-white placeholder-gray-500 outline-none transition-all backdrop-blur-sm`}
+                                                                        placeholder={field.placeholder}
+                                                                    />
+                                                                </div>
+                                                            )}
+                                                            {field.error && (
+                                                                <motion.p
+                                                                    initial={{ opacity: 0, y: -5 }}
+                                                                    animate={{ opacity: 1, y: 0 }}
+                                                                    className="text-red-400 text-sm mt-2 flex items-center gap-2"
+                                                                >
+                                                                    <AlertCircle className="w-4 h-4" /> {field.error}
+                                                                </motion.p>
+                                                            )}
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+
+                                            {/* Step 3: Image Upload */}
+                                            {activeStep === 3 && (
+                                                <div>
+                                                    <div className="mb-8">
+                                                        <label className="block text-sm font-medium text-gray-300 mb-3">
+                                                            Vehicle Image
+                                                            <span className="text-red-500 ml-1">*</span>
+                                                        </label>
+                                                        <motion.label
+                                                            onDragOver={handleDragOver}
+                                                            onDragLeave={handleDragLeave}
+                                                            onDrop={handleDrop}
+                                                            className={`block cursor-pointer ${
+                                                                isDragging ? 'scale-[1.02]' : ''
+                                                            }`}
+                                                            whileHover={{ scale: 1.01 }}
+                                                        >
+                                                            <div className={`p-12 rounded-2xl border-2 border-dashed transition-all ${
+                                                                isDragging 
+                                                                    ? 'border-red-500 bg-red-900/10' 
+                                                                    : 'border-gray-700 hover:border-red-600 hover:bg-gray-900/30'
+                                                            }`}>
+                                                                <div className="text-center">
+                                                                    <Upload className={`w-16 h-16 mx-auto mb-6 ${
+                                                                        isDragging ? 'text-red-500' : 'text-gray-500'
+                                                                    }`} />
+                                                                    <h4 className="text-xl font-bold text-white mb-2">
+                                                                        {isDragging ? 'Drop Image Here' : 'Upload Vehicle Image'}
+                                                                    </h4>
+                                                                    <p className="text-gray-400 mb-6">
+                                                                        Drag & drop your image here, or click to browse files
+                                                                    </p>
+                                                                    <div className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gray-900 to-black border border-gray-700 rounded-xl">
+                                                                        <Upload className="w-5 h-5" />
+                                                                        <span>Browse Files</span>
+                                                                    </div>
+                                                                    <p className="text-gray-500 text-sm mt-6">
+                                                                        Supported: PNG, JPG, GIF • Maximum: 5MB
+                                                                    </p>
+                                                                </div>
+                                                            </div>
+                                                            <input
+                                                                type="file"
+                                                                className="hidden"
+                                                                accept="image/*"
+                                                                onChange={handleFileChange}
+                                                            />
+                                                        </motion.label>
+                                                    </div>
+                                                    <AnimatePresence>
+                                                        {errors.image && (
+                                                            <motion.p
+                                                                initial={{ opacity: 0, y: -5 }}
+                                                                animate={{ opacity: 1, y: 0 }}
+                                                                exit={{ opacity: 0, y: -5 }}
+                                                                className="text-red-400 text-sm flex items-center gap-2"
+                                                            >
+                                                                <AlertCircle className="w-4 h-4" /> {errors.image}
+                                                            </motion.p>
+                                                        )}
+                                                    </AnimatePresence>
+                                                </div>
+                                            )}
+
+                                            {/* Step 4: Review */}
+                                            {activeStep === 4 && (
+                                                <div className="space-y-8">
+                                                    <div className="p-6 bg-gradient-to-r from-gray-900/50 to-black/50 rounded-xl border border-gray-800">
+                                                        <h3 className="text-lg font-bold text-white mb-4">Review Details</h3>
+                                                        <div className="space-y-4">
+                                                            {[
+                                                                { label: 'Model Name', value: formData.name || 'Not set' },
+                                                                { label: 'Brand', value: formData.brand || 'Not set' },
+                                                                { label: 'Price', value: formData.price ? `₹${Number(formData.price).toLocaleString()}` : 'Not set' },
+                                                                { label: 'Year', value: formData.year || 'Not set' },
+                                                                { label: 'Category', value: formData.category || 'Not set' },
+                                                                { label: 'Image', value: formData.image ? 'Uploaded ✓' : 'Not uploaded' },
+                                                            ].map((item, i) => (
+                                                                <div key={i} className="flex justify-between items-center py-3 border-b border-gray-800/50">
+                                                                    <span className="text-gray-400">{item.label}</span>
+                                                                    <span className="text-white font-medium">{item.value}</span>
+                                                                </div>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <div className="flex items-center gap-3 p-6 bg-gradient-to-r from-green-900/10 to-black/10 rounded-xl border border-green-800/30">
+                                                        <Check className="w-5 h-5 text-green-400" />
+                                                        <div>
+                                                            <p className="text-white font-medium">Ready to Submit</p>
+                                                            <p className="text-gray-400 text-sm">All required information has been provided</p>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </motion.div>
+                                    </AnimatePresence>
+
+                                    {/* Navigation Buttons */}
+                                    <div className="flex items-center justify-between mt-12 pt-8 border-t border-gray-800">
+                                        <div className="flex gap-3">
+                                            {activeStep > 1 && (
                                                 <motion.button
                                                     type="button"
-                                                    onClick={() => { setPreview(null); setFormData(prev => ({ ...prev, image: null })); }}
-                                                    className="px-6 py-2.5 bg-gradient-to-r from-red-600 to-red-800 text-white rounded-xl hover:from-red-700 hover:to-red-900 transition-all flex items-center gap-2"
-                                                    whileHover={{ scale: 1.05 }}
+                                                    onClick={() => setActiveStep(prev => prev - 1)}
+                                                    whileHover={{ x: -5 }}
                                                     whileTap={{ scale: 0.95 }}
+                                                    className="px-8 py-3 rounded-xl bg-gradient-to-r from-gray-900/50 to-black/50 border border-gray-700 text-gray-300 hover:text-white hover:border-gray-600 transition-all font-medium flex items-center gap-3"
                                                 >
-                                                    <X className="w-4 h-4" />
-                                                    Remove Image
+                                                    <ArrowLeft className="w-5 h-5" />
+                                                    Previous
                                                 </motion.button>
-                                            </motion.div>
-                                        </motion.div>
-                                    ) : (
-                                        <motion.label
-                                            key="upload"
-                                            initial={{ scale: 0.9, opacity: 0 }}
-                                            animate={{ scale: 1, opacity: 1 }}
-                                            exit={{ scale: 0.9, opacity: 0 }}
-                                            onDragOver={handleDragOver}
-                                            onDragLeave={handleDragLeave}
-                                            onDrop={handleDrop}
-                                            className={`flex flex-col items-center justify-center w-full h-80 border-2 border-dashed rounded-2xl cursor-pointer transition-all duration-300 ${
-                                                isDragging
-                                                    ? 'border-red-500 bg-red-900/10 scale-[1.02]'
-                                                    : 'border-gray-700 hover:border-red-600 hover:bg-gray-900/30'
-                                            }`}
-                                        >
-                                            <motion.div
-                                                animate={isDragging ? { y: [0, -10, 0] } : {}}
-                                                transition={{ repeat: Infinity, duration: 0.5 }}
-                                                className="flex flex-col items-center justify-center pt-5 pb-6"
+                                            )}
+                                            
+                                            <motion.button
+                                                type="button"
+                                                onClick={() => navigate(-1)}
+                                                whileHover={{ scale: 1.02 }}
+                                                whileTap={{ scale: 0.98 }}
+                                                className="px-8 py-3 rounded-xl bg-gradient-to-r from-gray-900/50 to-black/50 border border-gray-700 text-gray-300 hover:text-white hover:border-gray-600 transition-all font-medium"
                                             >
-                                                <Upload className={`w-12 h-12 mb-4 ${isDragging ? 'text-red-500' : 'text-gray-500'}`} />
-                                                <p className="mb-2 text-sm text-gray-300">
-                                                    <span className="font-semibold">Click to upload</span> or drag and drop
-                                                </p>
-                                                <p className="text-xs text-gray-500">PNG, JPG, GIF (MAX. 5MB)</p>
-                                                {isDragging && (
-                                                    <motion.p
-                                                        initial={{ opacity: 0 }}
-                                                        animate={{ opacity: 1 }}
-                                                        className="text-red-500 text-sm mt-3"
-                                                    >
-                                                        Drop your image here
-                                                    </motion.p>
-                                                )}
-                                            </motion.div>
-                                            <input
-                                                type="file"
-                                                className="hidden"
-                                                accept="image/*"
-                                                onChange={handleFileChange}
-                                            />
-                                        </motion.label>
-                                    )}
-                                </AnimatePresence>
+                                                Cancel
+                                            </motion.button>
+                                        </div>
+                                        
+                                        <div className="flex items-center gap-4">
+                                            {activeStep < 4 && (
+                                                <motion.button
+                                                    type="button"
+                                                    onClick={() => setActiveStep(prev => prev + 1)}
+                                                    whileHover={{ x: 5 }}
+                                                    whileTap={{ scale: 0.95 }}
+                                                    className="px-8 py-3 rounded-xl bg-gradient-to-r from-red-600 to-red-800 text-white hover:from-red-700 hover:to-red-900 transition-all font-medium flex items-center gap-3"
+                                                >
+                                                    Continue
+                                                    <ArrowLeft className="w-5 h-5 rotate-180" />
+                                                </motion.button>
+                                            )}
+                                            
+                                            {activeStep === 4 && (
+                                                <motion.button
+                                                    type="button"
+                                                    onClick={handleSubmit}
+                                                    disabled={loading || submitSuccess}
+                                                    className={`relative px-10 py-3 rounded-xl font-bold transition-all overflow-hidden ${
+                                                        submitSuccess
+                                                            ? 'bg-gradient-to-r from-green-600 to-green-800'
+                                                            : 'bg-gradient-to-r from-red-600 to-red-800 hover:from-red-700 hover:to-red-900'
+                                                    } text-white disabled:opacity-50 disabled:cursor-not-allowed min-w-[200px]`}
+                                                    whileHover={!loading && !submitSuccess ? { scale: 1.05 } : {}}
+                                                    whileTap={!loading && !submitSuccess ? { scale: 0.95 } : {}}
+                                                >
+                                                    <div className="relative flex items-center justify-center gap-3">
+                                                        {loading ? (
+                                                            <>
+                                                                <motion.div
+                                                                    animate={{ rotate: 360 }}
+                                                                    transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
+                                                                >
+                                                                    <Loader2 className="w-5 h-5" />
+                                                                </motion.div>
+                                                                Processing...
+                                                            </>
+                                                        ) : submitSuccess ? (
+                                                            <>
+                                                                <Check className="w-5 h-5" />
+                                                                Success!
+                                                            </>
+                                                        ) : (
+                                                            <>
+                                                                <Zap className="w-5 h-5" />
+                                                                Add to Inventory
+                                                            </>
+                                                        )}
+                                                    </div>
+                                                </motion.button>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <AnimatePresence>
-                                {errors.image && (
-                                    <motion.p
-                                        initial={{ opacity: 0, y: -10 }}
-                                        animate={{ opacity: 1, y: 0 }}
-                                        exit={{ opacity: 0, y: -10 }}
-                                        className="text-red-400 text-xs mt-2 flex items-center gap-1"
-                                    >
-                                        <AlertCircle className="w-3 h-3" /> {errors.image}
-                                    </motion.p>
-                                )}
-                            </AnimatePresence>
                         </motion.div>
                     </div>
 
-                    {/* Form Footer */}
-                    <div className="border-t border-gray-800 px-8 py-6 bg-gradient-to-r from-gray-900/50 to-black/50">
-                        <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-                            <motion.button
-                                type="button"
-                                onClick={() => navigate(-1)}
-                                className="px-8 py-3 rounded-xl border border-gray-700 text-gray-300 hover:text-white hover:border-gray-600 hover:bg-gray-900/50 transition-all font-medium flex items-center gap-2"
-                                whileHover={{ scale: 1.02, x: -3 }}
-                                whileTap={{ scale: 0.98 }}
-                            >
-                                <ArrowLeft className="w-4 h-4" />
-                                Cancel
-                            </motion.button>
-                            
-                            <motion.button
-                                type="submit"
-                                disabled={loading || submitSuccess}
-                                className={`relative px-10 py-3 rounded-xl font-bold transition-all overflow-hidden ${
-                                    submitSuccess
-                                        ? 'bg-gradient-to-r from-green-600 to-green-800'
-                                        : 'bg-gradient-to-r from-red-600 via-red-700 to-black hover:from-red-700 hover:via-red-800 hover:to-gray-900'
-                                } text-white disabled:opacity-50 disabled:cursor-not-allowed`}
-                                whileHover={!loading && !submitSuccess ? { scale: 1.05 } : {}}
-                                whileTap={!loading && !submitSuccess ? { scale: 0.95 } : {}}
-                            >
-                                <motion.div
-                                    initial={false}
-                                    animate={{ scale: submitSuccess ? 1 : 0 }}
-                                    className="absolute inset-0 bg-gradient-to-r from-green-600 to-green-800"
-                                />
-                                
-                                <div className="relative flex items-center justify-center gap-3">
-                                    {loading ? (
-                                        <>
-                                            <motion.div
-                                                animate={{ rotate: 360 }}
-                                                transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
-                                            >
-                                                <Loader2 className="w-5 h-5" />
-                                            </motion.div>
-                                            Processing...
-                                        </>
-                                    ) : submitSuccess ? (
-                                        <>
-                                            <Check className="w-5 h-5" />
-                                            Success! Redirecting...
-                                        </>
-                                    ) : (
-                                        <>
-                                            <Zap className="w-5 h-5" />
-                                            Add Premium Vehicle
-                                        </>
-                                    )}
+                    {/* Security Footer */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.6 }}
+                        className="mt-10 p-6 bg-gradient-to-r from-gray-900/50 to-black/50 backdrop-blur-xl rounded-2xl border border-gray-800"
+                    >
+                        <div className="flex items-center justify-between">
+                            <div className="flex items-center gap-4">
+                                <div className="p-3 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-xl">
+                                    <Lock className="w-6 h-6 text-green-400" />
                                 </div>
-                                
-                                {/* Button glow effect */}
-                                {!loading && !submitSuccess && (
-                                    <motion.div
-                                        animate={{
-                                            opacity: [0.5, 1, 0.5],
-                                        }}
-                                        transition={{ duration: 2, repeat: Infinity }}
-                                        className="absolute inset-0 bg-gradient-to-r from-red-500/20 via-transparent to-transparent blur-xl"
-                                    />
-                                )}
-                            </motion.button>
+                                <div>
+                                    <p className="text-white font-medium">End-to-End Encryption</p>
+                                    <p className="text-gray-400 text-sm">Your vehicle data is protected with military-grade security</p>
+                                </div>
+                            </div>
+                            
+                            <div className="flex items-center gap-2">
+                                <Shield className="w-5 h-5 text-gray-400" />
+                                <span className="text-sm text-gray-400">Secure Connection</span>
+                            </div>
                         </div>
-                        
-                        {/* Progress indicator */}
-                        <div className="flex items-center gap-4 mt-6">
-                            {[1, 2, 3, 4].map((step) => (
-                                <React.Fragment key={step}>
-                                    <motion.div
-                                        animate={{ scale: submitSuccess && step === 4 ? [1, 1.2, 1] : 1 }}
-                                        transition={{ repeat: Infinity, duration: 2 }}
-                                        className={`w-2 h-2 rounded-full ${
-                                            step <= 3 ? 'bg-red-500' : 'bg-gray-700'
-                                        }`}
-                                    />
-                                    {step < 4 && (
-                                        <div className="flex-1 h-0.5 bg-gradient-to-r from-gray-800 via-gray-700 to-gray-800" />
-                                    )}
-                                </React.Fragment>
-                            ))}
-                        </div>
-                        <p className="text-gray-500 text-sm mt-3 text-center">
-                            Step 3 of 4 • Final Review
-                        </p>
-                    </div>
-                </motion.form>
-
-                {/* Security Badge */}
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.8 }}
-                    className="flex items-center justify-center gap-2 mt-8 text-gray-500 text-sm"
-                >
-                    <Shield className="w-4 h-4" />
-                    <span>Secure SSL Connection • Your data is protected</span>
-                </motion.div>
+                    </motion.div>
+                </div>
             </div>
-        </motion.div>
+        </div>
     );
 }

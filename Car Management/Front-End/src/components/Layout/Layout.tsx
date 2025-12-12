@@ -5,7 +5,7 @@ import { Toaster } from 'react-hot-toast';
 
 export default function Layout() {
     return (
-        <div className="flex flex-col min-h-screen bg-gray-50 font-sans">
+        <div className="flex flex-col min-h-screen bg-black font-sans">
             <Navbar />
             <main className="flex-grow pt-20">
                 <Outlet />

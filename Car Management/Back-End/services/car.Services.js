@@ -14,8 +14,8 @@ class CarService {
       return await Car.find({});
     } catch (err) {
       console.log(err);
-      res.status(400).json({ msg: "somethig went Wrong...", err })
-      return;
+      // Propagate error to controller for proper response
+      throw err;
     }
   }
 
@@ -24,18 +24,18 @@ class CarService {
       return await Car.findByIdAndUpdate(id, body, { new: true });
     } catch (err) {
       console.log(err);
-      res.status(400).json({ msg: "somethig went Wrong...", err })
-      return;
+      // Propagate error to controller for proper response
+      throw err;
     }
   }
 
-  async deleteCar(body) {
+  async deleteCar(id) {
     try {
-      return await Car.findByIdAndDelete(body);
+      return await Car.findByIdAndDelete(id);
     } catch (err) {
       console.log(err);
-      res.status(400).json({ msg: "somethig went Wrong...", err })
-      return;
+      // Propagate error to controller for proper response
+      throw err;
     }
   }
 }

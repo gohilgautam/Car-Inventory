@@ -11,11 +11,8 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/", require("./routes/car.route"));
 
-app.listen(process.env.PORT, (e) => {
-    if (e) {
-        console.log("your server is not is started", e);
-        return false;
-    }
-    console.log("Server has been started");
-}
-);
+const PORT = process.env.PORT || 8000;
+
+app.listen(PORT, () => {
+    console.log(`Server started on port ${PORT}`);
+});

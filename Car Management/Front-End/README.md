@@ -1,73 +1,126 @@
-# React + TypeScript + Vite
+# Car Inventory Management System - Front-End
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Project Overview
+This is the front-end component of a comprehensive Car Inventory Management System. It provides a modern, responsive user interface for managing car inventory, built with React and TypeScript. The front-end seamlessly integrates with a Node.js back-end API to perform CRUD operations on car data, including image uploads and storage.
 
-Currently, two official plugins are available:
+## Features
+- **Dashboard Overview**: Animated home page with key statistics and quick access to main functions
+- **Inventory Management**: View, add, edit, and delete cars from the inventory
+- **Image Upload**: Support for uploading car images with Cloudinary integration
+- **Responsive Design**: Mobile-first design using Tailwind CSS
+- **Smooth Animations**: Enhanced user experience with Framer Motion animations
+- **Real-time Updates**: Instant feedback and notifications using React Hot Toast
+- **Routing**: Client-side routing with React Router for seamless navigation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Tech Stack
 
-## React Compiler
+### Front-End
+- **React** 19.2.0 - UI library
+- **TypeScript** - Type-safe JavaScript
+- **Vite** - Fast build tool and development server
+- **Tailwind CSS** - Utility-first CSS framework
+- **Framer Motion** - Animation library
+- **Axios** - HTTP client for API calls
+- **React Router DOM** - Declarative routing
+- **Lucide React** - Icon library
+- **React Hot Toast** - Notification system
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Back-End
+- **Node.js** - Runtime environment
+- **Express.js** - Web framework
+- **MongoDB** with **Mongoose** - Database and ODM
+- **Cloudinary** - Image storage and management
+- **Multer** - Middleware for handling file uploads
 
-## Expanding the ESLint configuration
+## Installation
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+1. Navigate to the Front-End directory:
+   ```
+   cd Front-End
+   ```
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+2. Install dependencies:
+   ```
+   npm install
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+3. Start the development server:
+   ```
+   npm run dev
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+4. Ensure the back-end server is running on port 8000 (configured in vite.config.ts proxy settings).
+
+## Usage
+- **Home**: Overview dashboard with navigation to key features
+- **View Cars**: Browse the complete inventory with car details
+- **Add Car**: Form to add new vehicles with image upload
+- **Edit Car**: Modify existing car information
+- **Services**: Information about available services
+- **Contact**: Contact information and form
+
+## API Integration
+The front-end communicates with the back-end through RESTful API endpoints:
+
+- `POST /addcar` - Add a new car (with image upload)
+- `GET /fetchallcars` - Retrieve all cars
+- `PATCH /updatecar/:id` - Update car details (with optional image update)
+- `DELETE /deletecar/:id` - Remove a car from inventory
+
+## Screenshots
+
+| Home Page | Inventory Page |
+|-----------|----------------|
+| ![Home Page](public/Images/Home-Page.png) | ![Inventory Page](public/Images/Inventory-Page.png) |
+
+| Add Car Page | Edit Car Page |
+|--------------|---------------|
+| ![Add Car Page](public/Images/Add-Page.png) | ![Edit Car Page](public/Images/Edit-Car.png) |
+
+| Car Details | Services Page |
+|-------------|---------------|
+| ![Car Details](public/Images/Details-Car.png) | ![Services Page](public/Images/Services-Page.png) |
+
+| Contact Page |
+|--------------|
+| ![Contact Page](public/Images/Contact-Page.png) |
+
+## Project Structure
+```
+Front-End/
+├── src/
+│   ├── components/
+│   │   └── Layout/
+│   │       ├── Layout.tsx
+│   │       ├── Navbar.tsx
+│   │       └── Footer.tsx
+│   ├── pages/
+│   │   ├── Home.tsx
+│   │   ├── ViewCars.tsx
+│   │   ├── AddCar.tsx
+│   │   ├── EditCar.tsx
+│   │   ├── Services.tsx
+│   │   └── Contact.tsx
+│   ├── services/
+│   │   └── api.ts
+│   ├── Types/
+│   │   └── types.ts
+│   ├── App.tsx
+│   ├── main.tsx
+│   └── index.css
+├── public/
+│   └── Images/ (screenshots)
+├── package.json
+├── vite.config.ts
+└── README.md
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Contributing
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## License
+This project is licensed under the ISC License.

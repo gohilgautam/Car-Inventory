@@ -3,7 +3,10 @@ const { hasCloudinaryCredentials } = require("../config/cloudinary.config");
 
 exports.addcar = async (req, res) => {
   try {
-          req.body.image = req.file.path;
+    // Only set image if a file was uploaded
+    if (req.file) {
+      req.body.image = req.file.path;
+    }
 
     const newcar = await carService.addCar(req.body);
 
